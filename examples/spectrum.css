@@ -1,0 +1,28 @@
+/* A syntax specimen for selectors, properties, units, and functions. */
+:root {
+  color-scheme: dark;
+  --background: #09090b;
+  --foreground: #e5e5ec;
+  --accent: #c6a4f8;
+}
+
+.signal[data-active="true"] {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid rgb(255 255 255 / 12%);
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+@media (width < 40rem) {
+  .signal {
+    grid-template-columns: 1fr;
+  }
+}

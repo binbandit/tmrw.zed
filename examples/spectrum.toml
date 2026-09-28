@@ -1,0 +1,31 @@
+# Keys should remain distinct from text values, including inline tables.
+name = "Tomorrow"
+description = "Light emerging from an unlit space."
+appearance = "dark"
+enabled = true
+retries = 3
+gain = 1.25
+channels = ["violet", "cyan", "rose"]
+released = 2026-09-27T09:00:00Z
+
+[display]
+background = "#09090B"
+foreground = "#E5E5EC"
+font = 'MonoLisa'
+"window.title" = "Signal studio"
+cursor = { shape = "block", blink = false, width = 2 }
+
+[routing.primary]
+channel = "violet"
+endpoint = "https://example.com/signals"
+headers = { "Content-Type" = "application/json", Accept = "text/event-stream" }
+
+[[signals]]
+id = "after-midnight"
+channel = "cyan"
+intensity = 0.72
+
+[[signals]]
+id = "first-light"
+channel = "rose"
+intensity = 0.54
